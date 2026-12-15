@@ -33,9 +33,9 @@ shape = SubResource("RectangleShape2D_2pb1h")
 position = Vector2(7, 0)
 polygon = PackedVector2Array(-7, -2, -7, 2, 50, 20, 50, -20)
 
-[node name="Polygon2D" type="Polygon2D" parent="Detecion_Zones/Player_Detection_Cone" unique_id=1042223536]
+[node name="Sus_Indicator" type="Polygon2D" parent="Detecion_Zones/Player_Detection_Cone" unique_id=1042223536]
 position = Vector2(7, 0)
-color = Color(1, 0, 0, 0.179)
+color = Color(1, 1, 0.36862746, 0.21176471)
 polygon = PackedVector2Array(-7, -2, -7, 2, 50, 20, 50, -20)
 
 [connection signal="body_entered" from="Detecion_Zones/Player_Detection_Cone" to="." method="_on_player_detection_cone_body_entered"]

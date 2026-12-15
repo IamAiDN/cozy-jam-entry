@@ -7,10 +7,13 @@ enum State {
 	SEARCH
 }
 
+signal player_caught
+
 @onready var player: CharacterBody2D = get_tree().get_first_node_in_group("Player")
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var detection_zones: Node2D = $Detecion_Zones
 @onready var vision_ray: RayCast2D = $VisionRay
+@onready var sus_indicator: Polygon2D = $Detecion_Zones/Player_Detection_Cone/Sus_Indicator
 
 @export_category("Patrol Settings")
 @export var patrol_nodes: Array[Marker2D]
@@ -110,6 +113,8 @@ func _on_player_detection_cone_body_exited(body: Node2D) -> void:
 		player_in_detection_range = false
 
 func patrol(delta):
+	sus_indicator.color = Color('ffff5e36')
+	
 	if pause_remaining > 0.0:
 		pause_remaining -= delta
 		velocity = Vector2.ZERO
@@ -135,8 +140,14 @@ func patrol(delta):
 
 func sus():
 	velocity = Vector2.ZERO
+	var start_color: Color = Color('ffff5e36')
+	var end_color: Color = Color('ff000090')
+	
+	sus_indicator.color = start_color.lerp(end_color, sus_percent)
 	
 func chase_player():
+	sus_indicator.color = Color('ff000090')
+	
 	if not is_instance_valid(player):
 		velocity = Vector2.ZERO
 		return
@@ -147,6 +158,9 @@ func chase_player():
 		velocity = Vector2.ZERO
 		current_state = State.SEARCH
 		return
+		
+	if global_position.distance_to(player.global_position) < 1.0:
+		player_caught.emit()
 	
 	var target: Vector2 = player.global_position
 	var move_direction: Vector2 = global_position.direction_to(target)
@@ -154,6 +168,8 @@ func chase_player():
 	velocity = move_direction * chase_speed
 	
 func search(delta):
+	sus_indicator.color = Color('ffff5e36')
+	
 	search_remaining -= delta
 	
 	if search_remaining <= 0.0:
