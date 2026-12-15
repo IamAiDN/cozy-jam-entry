@@ -30,3 +30,4 @@ one_shot = true
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1409410717]
 
 [connection signal="timeout" from="Timers/Caught_Countdown" to="." method="_on_caught_countdown_timeout"]
+[connection signal="timeout" from="Timers/Caught_Decay" to="." method="_on_caught_decay_timeout"]

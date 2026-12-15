@@ -20,13 +20,15 @@ func _physics_process(delta: float) -> void:
 	if !caught and grabbed_this_frame == true:
 		caught = true
 		caught_countdown.start()
-	
-	if grabbed_this_frame == true:
-		caught_countdown.paused = false
-		print(caught_countdown.time_left)
-	else:
-		if caught:
+	 
+	if caught:
+		if grabbed_this_frame == true:
+			caught_countdown.paused = false
+			caught_decay.stop()
+		else:
 			caught_countdown.paused = true
+			if caught_decay.is_stopped():
+				caught_decay.start()
 	
 	grabbed_this_frame = false
 
@@ -39,3 +41,9 @@ func _on_enemy_player_caught():
 
 func _on_caught_countdown_timeout() -> void:
 	Game.restart_level()
+
+func _on_caught_decay_timeout() -> void:
+	caught = false
+	caught_countdown.stop()
+	caught_countdown.paused = false
+	caught_decay.stop()
