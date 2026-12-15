@@ -16,6 +16,18 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	get_input()
 	move_and_slide()
+	
+	if !caught and grabbed_this_frame == true:
+		caught = true
+		caught_countdown.start()
+	
+	if grabbed_this_frame == true:
+		caught_countdown.paused = false
+		print(caught_countdown.time_left)
+	else:
+		if caught:
+			caught_countdown.paused = true
+	
 	grabbed_this_frame = false
 
 func get_input():
@@ -24,3 +36,6 @@ func get_input():
 
 func _on_enemy_player_caught():
 	grabbed_this_frame = true
+
+func _on_caught_countdown_timeout() -> void:
+	Game.restart_level()
