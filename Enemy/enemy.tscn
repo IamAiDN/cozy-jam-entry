@@ -21,13 +21,14 @@ collision_mask = 32
 modulate = Color(1, 0, 0, 1)
 texture = ExtResource("2_px1sc")
 
-[node name="Collisions" type="CollisionShape2D" parent="." unique_id=2012254059 groups=["Enemy"]]
+[node name="Collisions" type="CollisionShape2D" parent="." unique_id=2012254059]
 position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_2pb1h")
 
 [node name="Detecion_Zones" type="Node2D" parent="." unique_id=1423210654]
 
 [node name="Player_Detection_Cone" type="Area2D" parent="Detecion_Zones" unique_id=1348602947]
+collision_layer = 2
 
 [node name="Detection_cone" type="CollisionPolygon2D" parent="Detecion_Zones/Player_Detection_Cone" unique_id=1182589529]
 position = Vector2(7, 0)

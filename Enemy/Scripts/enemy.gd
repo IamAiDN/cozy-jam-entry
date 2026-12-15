@@ -101,7 +101,7 @@ func _physics_process(delta: float) -> void:
 	if sus_percent >= 1.0:
 		current_state = State.CHASE
 		sus_percent = 0.0
-
+	
 	move_and_slide()
 
 func _on_player_detection_cone_body_entered(body: Node2D) -> void:
@@ -159,7 +159,7 @@ func chase_player():
 		current_state = State.SEARCH
 		return
 		
-	if global_position.distance_to(player.global_position) < 1.0:
+	if global_position.distance_to(player.global_position) < 20.0:
 		player_caught.emit()
 	
 	var target: Vector2 = player.global_position

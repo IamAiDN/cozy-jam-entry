@@ -7,11 +7,20 @@ extends CharacterBody2D
 
 var left_enemy_detection_cone: bool
 var caught: bool
+var grabbed_this_frame: bool = false
 
-func _physics_process(delta: float) -> void:	
+func _ready() -> void:
+	for enemy in get_tree().get_nodes_in_group("Enemy"):
+		enemy.player_caught.connect(_on_enemy_player_caught)
+
+func _physics_process(delta: float) -> void:
 	get_input()
 	move_and_slide()
+	grabbed_this_frame = false
 
 func get_input():
 	var input_direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	velocity = input_direction * move_speed
+
+func _on_enemy_player_caught():
+	grabbed_this_frame = true
