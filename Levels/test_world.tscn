@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://xfa4ivh3p3x"]
+
+[ext_resource type="PackedScene" uid="uid://ciu1s1qeebvak" path="res://Enemy/enemy.tscn" id="1_50dj4"]
+[ext_resource type="PackedScene" uid="uid://dhmaobdhlru56" path="res://Player/player.tscn" id="2_of68j"]
+
+[node name="TestWorld" type="Node2D" unique_id=1962814375]
+
+[node name="Enemy" parent="." unique_id=465122148 node_paths=PackedStringArray("patrol_nodes") instance=ExtResource("1_50dj4")]
+position = Vector2(-432, 0)
+patrol_nodes = [NodePath("../Patrol_Markers/Stop1"), NodePath("../Patrol_Markers/Stop2"), NodePath("../Patrol_Markers/Stop3")]
+
+[node name="Enemy2" parent="." unique_id=1691608174 node_paths=PackedStringArray("patrol_nodes") instance=ExtResource("1_50dj4")]
+position = Vector2(-432, 250)
+patrol_nodes = [NodePath("../Patrol_Markers/Stop4"), NodePath("../Patrol_Markers/Stop5"), NodePath("../Patrol_Markers/Stop6")]
+
+[node name="Player" parent="." unique_id=1979772191 instance=ExtResource("2_of68j")]
+position = Vector2(-214, 70)
+
+[node name="Patrol_Markers" type="Node2D" parent="." unique_id=2121966552]
+
+[node name="Stop1" type="Marker2D" parent="Patrol_Markers" unique_id=1536176723]
+position = Vector2(-432, 0)
+
+[node name="Stop2" type="Marker2D" parent="Patrol_Markers" unique_id=799860732]
+position = Vector2(-216, 0)
+
+[node name="Stop3" type="Marker2D" parent="Patrol_Markers" unique_id=2002517737]
+
+[node name="Stop4" type="Marker2D" parent="Patrol_Markers" unique_id=2051136160]
+position = Vector2(-432, 250)
+
+[node name="Stop5" type="Marker2D" parent="Patrol_Markers" unique_id=157117372]
+position = Vector2(-216, 250)
+
+[node name="Stop6" type="Marker2D" parent="Patrol_Markers" unique_id=653549303]
+position = Vector2(0, 250)

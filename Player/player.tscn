@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dhmaobdhlru56"]
+
+[ext_resource type="Script" uid="uid://ckwcdw42n73or" path="res://Player/Scripts/player.gd" id="1_4ntmi"]
+[ext_resource type="Texture2D" uid="uid://dvt5xqkhvw5a3" path="res://Player/Assets/basic_player.png" id="2_4ntmi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xn6a8"]
+size = Vector2(14, 23)
+
+[node name="Player" type="CharacterBody2D" unique_id=1979772191 groups=["Player"]]
+collision_mask = 34
+script = ExtResource("1_4ntmi")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=686022552]
+texture = ExtResource("2_4ntmi")
+
+[node name="Collisions" type="CollisionShape2D" parent="." unique_id=1087072856]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_xn6a8")
+
+[node name="Timers" type="Node" parent="." unique_id=226118492]
+
+[node name="Caught_Countdown" type="Timer" parent="Timers" unique_id=2092776893]
+wait_time = 5.0
+one_shot = true
+
+[node name="Caught_Decay" type="Timer" parent="Timers" unique_id=1996462327]
+wait_time = 5.0
+one_shot = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1409410717]
