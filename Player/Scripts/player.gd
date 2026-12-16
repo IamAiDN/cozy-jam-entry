@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 @onready var caught_countdown: Timer = $Timers/Caught_Countdown
 @onready var caught_decay: Timer = $Timers/Caught_Decay
+@onready var caught_label: Label = $HUD/Cauhgt_Label
 
 @export var move_speed: float = 100.0
 
@@ -17,6 +18,9 @@ func _physics_process(delta: float) -> void:
 	get_input()
 	move_and_slide()
 	
+	if Input.is_action_just_pressed("restart_level"):
+		Game.restart_level()
+	
 	if !caught and grabbed_this_frame == true:
 		caught = true
 		caught_countdown.start()
@@ -31,6 +35,7 @@ func _physics_process(delta: float) -> void:
 				caught_decay.start()
 	
 	grabbed_this_frame = false
+	caught_label.visible = caught
 
 func get_input():
 	var input_direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
