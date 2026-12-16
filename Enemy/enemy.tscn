@@ -39,5 +39,10 @@ position = Vector2(7, 0)
 color = Color(1, 1, 0.36862746, 0.21176471)
 polygon = PackedVector2Array(-7, -2, -7, 2, 50, 20, 50, -20)
 
+[node name="NavAgent" type="NavigationAgent2D" parent="." unique_id=1682861189]
+path_desired_distance = 4.0
+target_desired_distance = 4.0
+radius = 7.0
+
 [connection signal="body_entered" from="Detecion_Zones/Player_Detection_Cone" to="." method="_on_player_detection_cone_body_entered"]
 [connection signal="body_exited" from="Detecion_Zones/Player_Detection_Cone" to="." method="_on_player_detection_cone_body_exited"]

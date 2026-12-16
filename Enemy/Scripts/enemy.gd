@@ -14,6 +14,7 @@ signal player_caught
 @onready var detection_zones: Node2D = $Detecion_Zones
 @onready var vision_ray: RayCast2D = $VisionRay
 @onready var sus_indicator: Polygon2D = $Detecion_Zones/Player_Detection_Cone/Sus_Indicator
+@onready var nav_agent: NavigationAgent2D = $NavAgent
 
 @export_category("Patrol Settings")
 @export var patrol_nodes: Array[Marker2D]
@@ -28,6 +29,7 @@ signal player_caught
 
 @export_category("Chase Settings")
 @export var chase_speed: float = 75.0
+@export var lose_sight_memory: float = 2.0
 
 @export_category("Search Settings")
 @export var search_time: float = 3.0
@@ -44,7 +46,8 @@ var sus_percent: float = 0.0
 
 var search_remaining: float = 0.0
 var player_last_known_pos: Vector2
-var search_target: Vector2 
+var search_target: Vector2
+var chase_memory_remaining: float = 0.0
 
 func _ready() -> void:
 	pass
@@ -64,7 +67,7 @@ func _physics_process(delta: float) -> void:
 		search_target = player_last_known_pos
 		current_state = State.SEARCH
 	elif current_state == State.SEARCH and can_see_player():
-		current_state = State.SUS
+		current_state = State.CHASE
 		
 	match current_state:
 		State.PATROL:
@@ -72,7 +75,7 @@ func _physics_process(delta: float) -> void:
 		State.SUS:
 			sus()
 		State.CHASE:
-			chase_player()
+			chase_player(delta)
 		State.SEARCH:
 			search(delta)
 		
@@ -145,27 +148,34 @@ func sus():
 	
 	sus_indicator.color = start_color.lerp(end_color, sus_percent)
 	
-func chase_player():
+func chase_player(delta):
 	sus_indicator.color = Color('ff000090')
 	
 	if not is_instance_valid(player):
 		velocity = Vector2.ZERO
 		return
 		
-	if !can_see_player():
-		search_target = player_last_known_pos + Vector2(randf_range(-40.0, 40.0), randf_range(-40.0, 40.0))
-		search_remaining = search_time
+	if can_see_player():
+		chase_memory_remaining = lose_sight_memory
+	else: 
+		chase_memory_remaining -= delta
+		if chase_memory_remaining <= 0.0:
+			search_target = player_last_known_pos + Vector2(randf_range(-40.0, 40.0), randf_range(-40.0, 40.0))
+			search_remaining = search_time
+			velocity = Vector2.ZERO
+			current_state = State.SEARCH
+			return
+
+	nav_agent.target_position = player_last_known_pos
+	var next_nav_agent_pos: Vector2 = nav_agent.get_next_path_position()
+	
+	if nav_agent.is_navigation_finished():
 		velocity = Vector2.ZERO
-		current_state = State.SEARCH
-		return
-		
+	else:
+		velocity = global_position.direction_to(next_nav_agent_pos) * chase_speed
+	
 	if global_position.distance_to(player.global_position) < 20.0:
 		player_caught.emit()
-	
-	var target: Vector2 = player.global_position
-	var move_direction: Vector2 = global_position.direction_to(target)
-	
-	velocity = move_direction * chase_speed
 	
 func search(delta):
 	sus_indicator.color = Color('ffff5e36')
@@ -184,8 +194,9 @@ func search(delta):
 			velocity = Vector2.ZERO
 			return
 
-	var move_direction: Vector2 = global_position.direction_to(search_target)
-	velocity = move_direction * speed
+	nav_agent.target_position = search_target
+	var next_search_pos: Vector2 = nav_agent.get_next_path_position()
+	velocity = global_position.direction_to(next_search_pos) * speed
 
 func can_see_player() -> bool: 
 	if not is_instance_valid(player):
