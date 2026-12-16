@@ -125,6 +125,7 @@ func patrol(delta):
 		return
 
 	if patrol_nodes.size() < 2:
+		velocity = Vector2.ZERO
 		return
 	
 	var target: Vector2 = patrol_nodes[current_index].global_position

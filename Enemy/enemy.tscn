@@ -11,6 +11,10 @@ collision_layer = 2
 collision_mask = 35
 script = ExtResource("1_px1sc")
 turn_speed = 3.0
+sus_increment_percent = 0.35
+chase_speed = 88.0
+lose_sight_memory = 2.5
+search_time = 5.0
 metadata/_edit_horizontal_guides_ = [2.0, -2.0, -20.0, 20.0]
 
 [node name="VisionRay" type="RayCast2D" parent="." unique_id=920470576]
