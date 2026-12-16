@@ -24,6 +24,7 @@ signal player_caught
 @export var turn_speed: float = 5.0
 
 @export_category("Suspsicion Settings")
+@export var sus_walk_speed: float = 25.0
 @export var sus_increment_percent: float = 0.1
 @export var sus_decrement_percent: float = 0.2
 
@@ -142,7 +143,14 @@ func patrol(delta):
 		current_index = clampi(current_index + direction_step, 0, patrol_nodes.size() - 1)
 
 func sus():
-	velocity = Vector2.ZERO
+	nav_agent.target_position = player_last_known_pos
+	var next_path_pos = nav_agent.get_next_path_position()
+	
+	if nav_agent.is_navigation_finished():
+		velocity = Vector2.ZERO
+	else:
+		velocity = global_position.direction_to(next_path_pos) * sus_walk_speed
+	
 	var start_color: Color = Color('ffff5e36')
 	var end_color: Color = Color('ff000090')
 	
